@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionOverrides>
+        <actionName>View</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <allowInChatterGroups>false</allowInChatterGroups>
+    <compactLayoutAssignment>SYSTEM</compactLayoutAssignment>
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>Stores tic-tac-toe game results and player scores</description>
+    <enableActivities>true</enableActivities>
+    <enableFeeds>false</enableFeeds>
+    <enableHistory>true</enableHistory>
+    <enableReports>true</enableReports>
+    <enableSearch>true</enableSearch>
+    <enableSharing>true</enableSharing>
+    <enableStreamingApi>true</enableStreamingApi>
+    <externalSharingModel>Private</externalSharingModel>
+    <fields>
+        <fullName>Player_X__c</fullName>
+        <description>Name of Player X</description>
+        <externalId>false</externalId>
+        <label>Player X</label>
+        <length>255</length>
+        <required>true</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Player_O__c</fullName>
+        <description>Name of Player O</description>
+        <externalId>false</externalId>
+        <label>Player O</label>
+        <length>255</length>
+        <required>true</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Winner__c</fullName>
+        <description>Winner of the game (X, O, or Draw)</description>
+        <externalId>false</externalId>
+        <label>Winner</label>
+        <length>50</length>
+        <required>true</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Game_Board__c</fullName>
+        <description>JSON representation of the game board</description>
+        <externalId>false</externalId>
+        <label>Game Board</label>
+        <length>1000</length>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>LongTextArea</type>
+        <visibleLines>3</visibleLines>
+    </fields>
+    <fields>
+        <fullName>Moves_Count__c</fullName>
+        <description>Total number of moves in the game</description>
+        <externalId>false</externalId>
+        <label>Moves Count</label>
+        <precision>3</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+    </fields>
+    <label>Tic Tac Toe Match</label>
+    <listViews>
+        <fullName>All</fullName>
+        <filterScope>Everything</filterScope>
+        <label>All</label>
+    </listViews>
+    <nameField>
+        <displayFormat>TTT-{00000}</displayFormat>
+        <label>Match Number</label>
+        <trackHistory>false</trackHistory>
+        <type>AutoNumber</type>
+    </nameField>
+    <pluralLabel>Tic Tac Toe Matches</pluralLabel>
+    <searchLayouts>
+        <customTabListAdditionalFields>Player_X__c</customTabListAdditionalFields>
+        <customTabListAdditionalFields>Player_O__c</customTabListAdditionalFields>
+        <customTabListAdditionalFields>Winner__c</customTabListAdditionalFields>
+        <lookupDialogsAdditionalFields>Player_X__c</lookupDialogsAdditionalFields>
+        <lookupDialogsAdditionalFields>Player_O__c</lookupDialogsAdditionalFields>
+        <lookupDialogsAdditionalFields>Winner__c</lookupDialogsAdditionalFields>
+        <searchResultsAdditionalFields>Player_X__c</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields>Player_O__c</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields>Winner__c</searchResultsAdditionalFields>
+    </searchLayouts>
+    <sharingModel>Read</sharingModel>
+    <visibility>Public</visibility>
+</CustomObject>

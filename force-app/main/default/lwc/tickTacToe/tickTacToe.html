@@ -1,0 +1,165 @@
+<template>
+    <div class="container">
+        <div class="header">
+            <h1>Tic Tac Toe</h1>
+        </div>
+
+        <!-- Setup Screen -->
+        <template if:false={gameStarted}>
+            <div class="setup-screen">
+                <h2>Enter Player Names</h2>
+                
+                <template if:true={setupError}>
+                    <div class="error-message">{setupError}</div>
+                </template>
+
+                <div class="setup-form">
+                    <div class="form-group">
+                        <label for="playerX">Player X Name:</label>
+                        <input
+                            id="playerX"
+                            type="text"
+                            class="input-field"
+                            value={playerXName}
+                            onchange={handlePlayerXNameChange}
+                            placeholder="Enter name for Player X"
+                        />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="playerO">Player O Name:</label>
+                        <input
+                            id="playerO"
+                            type="text"
+                            class="input-field"
+                            value={playerOName}
+                            onchange={handlePlayerONameChange}
+                            placeholder="Enter name for Player O"
+                        />
+                    </div>
+
+                    <button class="start-btn" onclick={handleStartGame}>Start Game</button>
+                </div>
+            </div>
+        </template>
+
+        <!-- Game Screen -->
+        <template if:true={gameStarted}>
+            <div class="game-screen">
+                <div class="status-message">
+                    {statusMessage}
+                </div>
+
+                <div class="player-info">
+                    <div class="player-x-info">
+                        <strong>{playerXName}</strong>
+                        <span class="symbol x-symbol">X</span>
+                    </div>
+                    <span class="vs">vs</span>
+                    <div class="player-o-info">
+                        <strong>{playerOName}</strong>
+                        <span class="symbol o-symbol">O</span>
+                    </div>
+                </div>
+
+                <div class="board">
+                    <template for:each={cells} for:item="cell">
+                        <button
+                            key={cell.index}
+                            class={cell.class}
+                            data-index={cell.index}
+                            onclick={handleCellClick}
+                            disabled={gameOver}
+                        >
+                            {cell.value}
+                        </button>
+                    </template>
+                </div>
+
+                <div class="button-group">
+                    <template if:true={gameOver}>
+                        <button class="reset-btn" onclick={handleNewGame} disabled={isSaving}>
+                            {isSaving ? 'Saving...' : 'Play Again'}
+                        </button>
+                    </template>
+                    <button class="back-btn" onclick={backToSetup}>Back to Setup</button>
+                </div>
+            </div>
+
+            <!-- Stats Section -->
+            <div class="stats-section">
+                <button class="stats-toggle-btn" onclick={toggleStats}>
+                    {showStats ? 'Hide Stats' : 'Show Stats'}
+                </button>
+
+                <template if:true={showStats}>
+                    <div class="stats-container">
+                        <h3>Player Statistics</h3>
+                        
+                        <template if:true={playerXStats}>
+                            <div class="player-stats x-stats">
+                                <h4>{playerXName} (X)</h4>
+                                <div class="stat-row">
+                                    <span class="stat-label">Wins:</span>
+                                    <span class="stat-value">{playerXStats.wins}</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span class="stat-label">Losses:</span>
+                                    <span class="stat-value">{playerXStats.losses}</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span class="stat-label">Draws:</span>
+                                    <span class="stat-value">{playerXStats.draws}</span>
+                                </div>
+                                <div class="stat-row total">
+                                    <span class="stat-label">Total Games:</span>
+                                    <span class="stat-value">{playerXStats.total}</span>
+                                </div>
+                            </div>
+                        </template>
+
+                        <template if:true={playerOStats}>
+                            <div class="player-stats o-stats">
+                                <h4>{playerOName} (O)</h4>
+                                <div class="stat-row">
+                                    <span class="stat-label">Wins:</span>
+                                    <span class="stat-value">{playerOStats.wins}</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span class="stat-label">Losses:</span>
+                                    <span class="stat-value">{playerOStats.losses}</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span class="stat-label">Draws:</span>
+                                    <span class="stat-value">{playerOStats.draws}</span>
+                                </div>
+                                <div class="stat-row total">
+                                    <span class="stat-label">Total Games:</span>
+                                    <span class="stat-value">{playerOStats.total}</span>
+                                </div>
+                            </div>
+                        </template>
+
+                        <div class="recent-matches">
+                            <h4>Recent Matches</h4>
+                            <template if:true={recentMatches}>
+                                <div class="matches-list">
+                                    <template for:each={recentMatches} for:item="match">
+                                        <div key={match.id} class="match-item">
+                                            <div class="match-detail">
+                                                <strong>{match.playerX}</strong> vs <strong>{match.playerO}</strong>
+                                            </div>
+                                            <div class="match-result">
+                                                Winner: <strong>{match.winner}</strong>
+                                            </div>
+                                        </div>
+                                    </template>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </template>
+    </div>
+</template>

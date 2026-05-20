@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Site xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>Tic Tac Toe Game</label>
+    <siteAdmin>admin@example.com</siteAdmin>
+    <siteTemplate>LightningWebRuntime</siteTemplate>
+    <subdomain>tic-tac-toe-game</subdomain>
+    <allowGuestFileAccess>true</allowGuestFileAccess>
+    <allowInboundApi>false</allowInboundApi>
+    <allowWebLink>true</allowWebLink>
+    <authorizationRequiredPage></authorizationRequiredPage>
+    <changePasswordPage></changePasswordPage>
+    <clickjackProtectionLevel>All</clickjackProtectionLevel>
+    <contentSniffingProtection>true</contentSniffingProtection>
+    <cssResourceAccess>true</cssResourceAccess>
+    <customWebAddress>tic-tac-toe-game</customWebAddress>
+    <digitalExperiences></digitalExperiences>
+    <enableCache>true</enableCache>
+    <guestAccessEnabled>true</guestAccessEnabled>
+    <inactiveSessionWarningTimeout>0</inactiveSessionWarningTimeout>
+    <inactiveSessionTimeout>30</inactiveSessionTimeout>
+    <redirectToCustomDomain>false</redirectToCustomDomain>
+    <referrerPolicyOriginWhenCrossOrigin>false</referrerPolicyOriginWhenCrossOrigin>
+    <requireHttps>true</requireHttps>
+    <rolesAndAccessibility>
+        <role>Guest</role>
+        <accessLevel>UNRESTRICTED</accessLevel>
+    </rolesAndAccessibility>
+</Site>

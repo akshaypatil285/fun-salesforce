@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LWRRoute xmlns="http://soap.sforce.com/2006/04/metadata">
+    <routeDefinition>
+        <path>/play</path>
+        <component>tickTacToe</component>
+        <title>Play Tic Tac Toe</title>
+        <accessLevel>PUBLIC</accessLevel>
+    </routeDefinition>
+</LWRRoute>

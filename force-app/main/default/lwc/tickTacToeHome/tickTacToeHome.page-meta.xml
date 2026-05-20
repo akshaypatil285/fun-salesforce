@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningPage xmlns="http://soap.sforce.com/2006/04/metadata">
+    <flexiPageType>LWR_Default</flexiPageType>
+    <label>Tic Tac Toe Home</label>
+    <regions>
+        <name>header</name>
+        <type>Header</type>
+    </regions>
+    <regions>
+        <name>main</name>
+        <type>Main</type>
+        <prependIfMissing>false</prependIfMissing>
+        <replacementStrategy>append</replacementStrategy>
+        <components>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>variant</name>
+                    <value>default</value>
+                </componentInstanceProperties>
+                <componentName>lightning:richText</componentName>
+                <identifier>welcomeText</identifier>
+            </componentInstance>
+        </components>
+    </regions>
+    <template>
+        <name>LWR_Default_Template</name>
+        <uriPathPrefix>/</uriPathPrefix>
+    </template>
+</LightningPage>
